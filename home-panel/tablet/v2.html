@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>暮色 · 我家  /  02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4f6ff;font:16px 'Microsoft YaHei','PingFang SC',sans-serif;background:radial-gradient(ellipse at 32% 40%,#274967,#14283d 50%,#0b1929);min-height:100vh;padding:3vh 4vw}header,section,article,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:11vh;min-height:65px;border-bottom:1px solid #ffffff22;padding-bottom:2vh}time{font:clamp(32px,5vw,66px) Georgia;letter-spacing:-.04em}small,p{color:#b4c7df;font-size:14px}header small{margin-right:auto}em{color:#ffdc9e;font:14px inherit;font-style:normal}main{display:grid;grid-template-columns:1fr minmax(268px,29%);align-items:center;gap:3vw;min-height:81vh}#map{width:min(100%,105vh);position:relative;margin:auto;filter:drop-shadow(0 16px 15px #06132077)}svg{display:block;width:100%}.room{fill:#324d66;stroke:#bfd1db;stroke-width:5;transition:fill .3s}.lit{fill:#a47d4d}button{cursor:pointer;touch-action:manipulation;font:inherit;min-height:46px;background:#ffffff10;border:1px solid #ffffff33;color:inherit;border-radius:15px;padding:9px 15px}button:active{transform:scale(.96)}button:disabled{opacity:.45;cursor:default}#map button{position:absolute;translate:-50% -50%;white-space:nowrap;background:#13283ef5;box-shadow:0 5px 14px #08192966;display:flex;align-items:center;gap:7px;font-size:clamp(14px,1.55vw,21px);padding:8px 12px;border-radius:30px}#map button:before{content:'';width:10px;height:10px;border-radius:50%;background:#8197ab}#map .on,.on{background:#ffdfa4;color:#513619}#map .on:before{background:#d48623;box-shadow:0 0 9px orange}aside{background:#102033a8;padding:0 2vw;border:1px solid #ffffff20;border-radius:28px}article{padding:3vh 0;align-items:stretch;flex-direction:column}article+article{border-top:1px solid #ffffff22}b{font-weight:500;font-size:19px}p{margin:0;line-height:1.7}strong{font:36px Georgia}footer button{font-size:22px;width:52px}#note{min-height:26px;text-align:center;color:#ffdc9e}h1{font-size:23px;letter-spacing:.1em;margin:0}#wash{color:#ffdfa4} @media(max-aspect-ratio:1/1),(max-width:720px){main{display:block}#map{margin:3vh auto}aside{padding:0 5vw}header small{display:none}h1{font-size:17px}em{font-size:13px}#map button{padding:5px 8px;font-size:13px;gap:4px}}
+@media(min-width:721px) and (max-height:600px) and (orientation:landscape){article{padding:2vh 0;gap:8px}#map{width:min(100%,98vh)}}
+#zones{display:grid;grid-template-columns:1fr 1fr;gap:6px}#zones button{padding:4px;min-height:44px}#zones [aria-pressed=true]{background:#b5dff4;color:#102033}article{padding:1.8vh 0;gap:8px}@media(orientation:landscape) and (max-height:680px){header{min-height:48px}article{padding:6px 0;gap:4px}aside{padding:0 14px}#note{font-size:13px}#map{width:min(100%,96vh)}}
+
+body{background:radial-gradient(ellipse at 32% 55%,#293843 0%,#131e29 53%,#0d151f 100%);padding:2vh 3.3vw;font-family:'PingFang SC','Microsoft YaHei',sans-serif}header{height:10vh;border-color:#c1dce322}time{letter-spacing:-.02em;font-size:clamp(34px,4vw,60px);font-variant-numeric:tabular-nums}header small{line-height:1.6;font-size:15px}h1{font-size:20px;font-weight:500;letter-spacing:.16em}em{font:13px sans-serif;border:1px solid #ffdf9d50;padding:6px 12px;border-radius:40px}main{gap:2vw;min-height:85vh}aside{background:linear-gradient(145deg,#243340ee,#131f2be3);box-shadow:0 18px 36px #0002;border-color:#ccd9e622}#map{width:min(100%,105vh);filter:drop-shadow(0 18px 16px #050b1380)}#map button{min-height:44px;font-size:clamp(14px,1.27vw,20px);color:#f2f4f7;background:#132331ee;border:1px solid #d1dae14d;font-weight:500;padding:7px 13px;box-shadow:0 4px 10px #09101955}#map button:before{width:8px;height:8px}#map .on{background:#ffe2a9;color:#392813;border-color:#ffecc7;box-shadow:0 0 22px #ffbf5366,0 3px 9px #57290266}#map .on:before{background:#c57316}#map .thermal{font:500 clamp(13px,1.1vw,17px) sans-serif;color:#f3f9ff;background:#152f3be8;border:1px solid #9dcad877;min-height:38px;display:flex;padding:6px 12px;gap:6px}#map .thermal:before{content:'❄';color:#a5d5e8;text-align:center;background:none;width:auto;height:auto}#map .thermal[aria-pressed=true]{border-color:#91e0e8;color:#adf2fc;background:#153f4b}button{border-radius:14px}#note{color:#a2b7c7;letter-spacing:.03em;margin-top:1vh}#zones [aria-pressed=true]{background:#c3e4ed}#count,#wash{color:#ffdaa2}#summary{font-size:14px;line-height:1.45;min-height:22px}#map svg{overflow:visible}#map .room,#map .room.lit{fill:none;stroke:none}.glow{opacity:0;transition:opacity .36s ease} .glow.onlight{opacity:1}article{padding:2.2vh 0;gap:1.1vh}#temp{font-size:32px}#acInfo{font-size:13px}#off{background:#0f1c2a77}#map .fixture{pointer-events:none}dialog::backdrop{background:#071523a0;backdrop-filter:blur(7px)}
+@media(orientation:landscape) and (max-height:700px){#map{width:min(100%,98vh)}article{gap:5px;padding:8px 0}header{min-height:48px}#map button{padding:4px 8px;min-height:39px;font-size:14px}#map .thermal{padding:4px 8px;min-height:34px}#note{font-size:12px}}
+@media(max-width:800px){#map button{font-size:13px;padding:5px 9px;min-height:36px}#map .thermal{min-height:31px}#map{margin:2vh auto}header{min-height:60px}aside{display:grid;grid-template-columns:1fr 1.25fr;padding:0 3vw;column-gap:4vw}article:nth-child(2){grid-column:2;grid-row:1/3;border:0}article{justify-content:center;gap:9px}#zones button{font-size:14px}#note{margin-bottom:14px}header small{display:block;font-size:12px}}@media(max-width:560px){aside{display:block}header small,.thermal{display:none!important}#map button{font-size:11px;padding:3px 5px;min-height:28px;gap:3px}}
+</style>
+<header><time></time><small id="date"></small><h1>暮色 · 我家  /  02</h1><em id="mode">模拟预览 · 未接设备</em></header>
+<main><div><div id="map"><svg viewBox="0 0 800 600" aria-label="户型示意图">
+<defs>
+<pattern id="oak" width="147" height="45" patternUnits="userSpaceOnUse"><rect width="147" height="45" fill="#b08f6b"/><path fill="#be9d7b" d="M0 0H98V15H0ZM32 30H147V45H32Z"/><path d="M0 0H147M0 15H147M0 30H147M98 0V15M12 15V30M32 30V45" stroke="#53391e" opacity=".34" stroke-width="1"/><path d="M4 4Q26 7 68 4T144 6M31 25Q66 21 105 25T156 22M0 34H39Q105 39 135 34" stroke="#eee1ca" stroke-width="1.5" opacity=".17" fill="none"/></pattern>
+<pattern id="tile" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#aeb3af" stroke="#85888a"/></pattern>
+<linearGradient id="cloth" x2=".4" y2="1"><stop stop-color="#fffaf0"/><stop offset=".55" stop-color="#e0d9ca"/><stop offset="1" stop-color="#aca596"/></linearGradient>
+<linearGradient id="throw" x2="0" y2="1"><stop stop-color="#889c9c"/><stop offset=".18" stop-color="#748989"/><stop offset=".9" stop-color="#557177"/><stop offset="1" stop-color="#45626c"/></linearGradient>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f4eee0"/><stop offset="1" stop-color="#c5b9aa"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#ffebad" stop-opacity=".54"/><stop offset=".45" stop-color="#ffc775" stop-opacity=".28"/><stop offset="1" stop-color="#ffa450" stop-opacity="0"/></radialGradient>
+<radialGradient id="night"><stop stop-color="#122236" stop-opacity=".38"/><stop offset="1" stop-color="#101c2e" stop-opacity=".65"/></radialGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#271606" flood-opacity=".48"/></filter>
+<pattern id="rug" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#c4b9a5"/><path d="M0 6L6 0M0 0L6 6" stroke="#fff" stroke-width=".7" opacity=".5"/></pattern>
+<g id="green"><circle r="14" fill="#504238"/><circle r="11" fill="#372e26"/><ellipse cy="-10" rx="6" ry="13" fill="#436644" transform="rotate(0)"/><ellipse cy="-10" rx="6" ry="13" fill="#7c9257" transform="rotate(51)"/><ellipse cy="-10" rx="6" ry="13" fill="#4c7545" transform="rotate(102)"/><ellipse cy="-10" rx="6" ry="13" fill="#6c8855" transform="rotate(153)"/><ellipse cy="-10" rx="6" ry="13" fill="#496c47" transform="rotate(204)"/><ellipse cy="-10" rx="6" ry="13" fill="#839657" transform="rotate(255)"/><ellipse cy="-10" rx="6" ry="13" fill="#587a4d" transform="rotate(306)"/><circle r="6" fill="#8f9f68"/></g>
+<g id="bed"><rect x="-7" y="-6" width="158" height="169" rx="6" fill="#69523d"/><rect width="145" height="157" rx="8" fill="url(#cloth)"/><g fill="url(#cloth)" stroke="#a9a192" stroke-width="1.5"><rect x="9" y="7" width="60" height="36" rx="9"/><rect x="76" y="7" width="60" height="36" rx="9"/></g><rect y="46" width="145" height="110" rx="7" fill="url(#cloth)"/><path d="M1 56Q47 51 106 57L144 55M9 65L6 138M138 67V146" stroke="#fff" opacity=".6" fill="none" stroke-width="3"/><rect y="111" width="145" height="38" rx="3" fill="url(#throw)"/><path d="M0 142H145" stroke="#becbc2" stroke-width="2"/></g>
+<g id="seat"><rect width="44" height="54" rx="7" fill="url(#cloth)"/></g><g id="chair"><rect width="34" height="32" rx="10" fill="#6e5341"/><rect x="3" y="1" width="30" height="30" rx="8" fill="url(#cloth)"/></g>
+<g id="basin"><rect width="140" height="48" rx="3" fill="#e1d8c8"/><rect x="8" y="6" width="74" height="36" rx="12" fill="#f5f4ee" stroke="#a7a29b"/><circle cx="44" cy="25" r="3" fill="#737879"/><rect x="42" width="5" height="15" fill="#727d82"/><use href="#green" transform="translate(116 24) scale(.6)"/></g>
+<path id="outline" d="M20 20H780V580H20Z"/></defs>
+<use href="#outline" fill="url(#oak)"/>
+<path d="M200 20H370V248H200ZM380 330H593V580H380Z" fill="url(#tile)"/>
+<use href="#bed" x="39" y="45"/><use href="#bed" x="40" y="396"/>
+<use href="#green" x="400" y="55"/><use href="#green" x="756" y="540"/>
+<use href="#seat" x="570" y="74"/><use href="#seat" x="616" y="74"/><use href="#seat" x="662" y="74"/>
+<rect x="642" y="384" width="108" height="52" rx="6" fill="#a88769"/><rect x="441" y="375" width="88" height="55" rx="8" fill="#a88769"/>
+<path d="M20 20H780V580H20Z" fill="url(#night)"/>
+<g class="glow"><ellipse cx="176" cy="216" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="104" cy="78" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="296" cy="84" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="296" cy="180" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="104" cy="420" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="456" cy="84" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="624" cy="78" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="704" cy="180" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="456" cy="186" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="488" cy="498" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="488" cy="396" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="688" cy="402" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="288" cy="414" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="288" cy="504" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="96" cy="312" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="288" cy="306" rx="106" ry="85" fill="url(#lamp)"/></g><g id="walls" fill="none" stroke="#dde6e4" stroke-width="7"><use href="#outline"/><path d="M200 20V184M200 230V580M20 365H155M200 250H370M370 20V270M370 326V580M370 330H580M625 330H780M600 378V580"/></g></svg></div><p id="note">点室温选择空调 · 点房间预览照明</p></div>
+<aside><article><section><b>米家照明</b><small id="count"></small></section><p id="summary"></p><button id="off">关闭所有示例灯</button></article>
+<article><section><b>美的空调</b><button id="power"></button></section><div id="zones" aria-label="选择空调"></div><footer><button id="minus" aria-label="降低温度">−</button><strong id="temp"></strong><button id="plus" aria-label="提高温度">+</button></footer><section><p id="acInfo"></p><button hidden id="detail" style="flex-shrink:0;padding:6px 10px">模式与风速</button></section></article>
+<article><section><b>美的洗衣机</b><span id="wash">未接入</span></section><p id="remain">等待绑定运行状态和剩余时间</p></article></aside></main>
+<script>
+// 部署在 HA 同源 iframe 后填入实体，核对状态后再启用控制。
+const config={live:false,lights:["switch.example_light_01", "switch.example_light_02", "switch.example_light_03", "switch.example_light_04", "switch.example_light_05", "switch.example_light_06", "switch.example_light_07", "switch.example_light_08", "switch.example_light_09", "switch.example_light_10", "switch.example_light_11", "switch.example_light_12", "switch.example_light_13", "switch.example_light_14", "switch.example_light_15", "switch.example_light_16"],air:['climate.example_living','climate.example_main','climate.example_guest','climate.example_study'],get ac(){return this.air[selected]},washer:'sensor.example_washer_status',remaining:'sensor.example_washer_time_remaining'};
+const $=id=>document.getElementById(id), demo=window.parent===window.self;
+const groups=[];
+const names=groups.map(g=>g[0]),lights=Array(16).fill(false);for(const i of [1,8,9,10,12])lights[i]=true;
+let offset=0;for(const g of groups){g.ids=g[4].map(()=>offset++)}
+const popup=document.createElement('dialog');popup.style.cssText='background:#152f47;color:white;border:1px solid #7d9ab2;border-radius:22px;padding:26px';document.body.append(popup);
+function flip(i){if(demo){lights[i]=!lights[i];render();return}const id=config.lights[i],s=read(id)?.state;if(['on','off'].includes(s)&&/^(switch|light)\./.test(id))send(id,s==='on'?'turn_off':'turn_on')}
+function choose(g){if(g.ids.length===1)return flip(g.ids[0]);popup.innerHTML='<section><b>'+g[0]+'</b><button>关闭面板</button></section><p style="margin:15px 0">'+(demo?'模拟按键，实际回路待核对':'按设备回报显示')+'</p>';popup.querySelector('button').onclick=()=>popup.close();g.ids.forEach((id,j)=>{const b=document.createElement('button');b.dataset.index=id;b.title=g[4][j];b.style.margin='4px';b.onclick=()=>flip(id);popup.append(b)});render();popup.showModal()}
+let ac=true,temp=26,busy=false,selected=0;
+const samples=Array.from({length:4},()=>({ac:true,temp:26}));
+const zones=['客厅中央空调','主卧','次卧','书房'].map((name,i)=>{
+ const b=document.createElement('button');b.textContent=name;
+ b.onclick=()=>{if(busy)return;if(demo)samples[selected]={ac,temp};selected=i;if(demo)({ac,temp}=samples[i]);render()};
+ $('zones').append(b);return b;
+});
+function host(){try{return parent.document.querySelector('home-assistant')?.hass}catch{return null}}
+function read(id){const h=host(),e=h?.states?.[id];return h?.connected!==false&&e&&!['unknown','unavailable'].includes(e.state)?e:null}
+const buttons=names.map((name,i)=>{const b=document.createElement('button');b.textContent=name;b.style.left=groups[i][1]+'%';b.style.top=groups[i][2]+'%';b.onclick=()=>choose(groups[i]);$('map').append(b);return b});
+async function send(id,service,data={}){if(demo||!config.live||busy||!read(id))return;busy=true;render();$('note').textContent='正在提交…';try{await Promise.race([host().callService(id.split('.')[0],service,{entity_id:id,...data}),new Promise((_,reject)=>setTimeout(reject,15000))]);$('note').textContent='已提交，请核对设备回报'}catch{$('note').textContent='结果未知，请检查设备'}finally{busy=false;render()}}
+function adjust(delta){if(demo){temp=Math.max(16,Math.min(30,temp+delta));render();return}const a=read(config.ac)?.attributes;if(a&&Number.isFinite(a.temperature)&&a.target_temp_step>0){const t=a.temperature+delta*a.target_temp_step;if(t>=a.min_temp&&t<=a.max_temp)send(config.ac,'set_temperature',{temperature:t})}}
+$('minus').onclick=()=>adjust(-1);$('plus').onclick=()=>adjust(1);
+$('power').onclick=()=>{if(demo){ac=!ac;render()}else send(config.ac,ac?'turn_off':'turn_on')};
+$('detail').onclick=()=>{if(!demo&&read(config.ac))parent.document.querySelector('home-assistant').dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:config.ac},bubbles:true,composed:true}))};
+const statusText={idle:'空闲',off:'关机',running:'运行中',pause:'暂停',paused:'暂停',finished:'已完成',cool:'制冷',heat:'制热',dry:'除湿',auto:'自动',fan_only:'送风'};
+$('off').hidden=!demo&&!config.live;
+if(!demo)$('off').textContent='关闭已接入照明';
+$('off').onclick=async()=>{
+ if(demo){lights.fill(false);render();return}
+ if(busy||!config.live)return;
+ const ids=config.lights.filter(id=>id.startsWith('switch.')&&read(id)?.state==='on');
+ if(!ids.length||!confirm(`确认关闭当前亮着的 ${ids.length} 路照明？不操作离线设备。`))return;
+ busy=true;render();try{await Promise.race([host().callService('switch','turn_off',{entity_id:ids}),new Promise((_,reject)=>setTimeout(reject,15000))]);$('note').textContent='已提交关灯，请核对设备回报'}catch{$('note').textContent='执行结果未知，请检查设备'}finally{busy=false;render()}
+};
+const thermal=[[48,47],[24,32],[24,90],[82,79]].map(([x,y],i)=>{
+ const b=document.createElement('button');b.className='thermal';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',zones[i].textContent+'室温');b.onclick=()=>zones[i].click();$('map').append(b);return b
+});
+const lamps=document.querySelectorAll('.glow');
+function render(){thermal.forEach((b,i)=>{const v=demo?[23.5,24.5,23,21.5][i]:read(config.air[i])?.attributes.current_temperature;b.textContent=Number.isFinite(v)?v+'°C':'—';b.setAttribute('aria-pressed',selected===i)});zones.forEach((b,i)=>{b.setAttribute('aria-pressed',i===selected);b.disabled=busy});const d=new Date();document.querySelector('time').textContent=d.toTimeString().slice(0,5);$('date').textContent=d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+const locked=!demo&&(!config.live||busy);if(!demo){$('mode').textContent=!host()||host().connected===false?'HA 未连接':config.live?'设备控制':'实时预览 · 只读';const e=read(config.ac);ac=!!e&&e.state!=='off';temp=e?.attributes.temperature;const washer=read(config.washer)?.state,left=read(config.remaining);$('wash').textContent=statusText[washer]??washer??(config.washer?'状态未知':'未接入');$('remain').textContent=['idle','off'].includes(washer)?'阳台 · 暂无洗衣任务':left?'剩余 '+left.state+(left.attributes.unit_of_measurement==='min'?' 分钟':left.attributes.unit_of_measurement||''):'剩余时间未知'}
+const available=lights.map((_,i)=>{if(demo)return true;const s=read(config.lights[i])?.state;lights[i]=s==='on';return ['on','off'].includes(s)});
+lamps.forEach((el,i)=>el.classList.toggle('onlight',lights[i]));const active=[];const rooms=document.querySelectorAll('.room');rooms.forEach(r=>r.classList.remove('lit'));
+buttons.forEach((b,i)=>{const g=groups[i],on=g.ids.some(k=>lights[k]),ok=g.ids.some(k=>available[k]);b.disabled=!ok||(locked&&g.ids.length===1);b.textContent=g[0]+(!ok?' · —':g.ids.length>1?' ›':'');b.classList.toggle('on',on);if(on){active.push(g[0]);rooms[g[3]]?.classList.add('lit')}});
+popup.querySelectorAll('[data-index]').forEach(b=>{const i=+b.dataset.index;b.disabled=locked||!available[i];b.textContent=b.title+' · '+(!available[i]?'—':lights[i]?'开':'关');b.classList.toggle('on',lights[i])});const unknown=available.filter(ok=>!ok).length;$('count').textContent=lights.filter(Boolean).length+' 路亮灯'+(unknown?' · '+unknown+' 路未知':'');$('summary').textContent=active.join(' · ')||(unknown?'暂无亮灯回报':'全部已关闭');$('off').disabled=locked||!active.length;
+const climate=read(config.ac),a=climate?.attributes;$('power').disabled=locked||(!demo&&(!climate||!config.ac.startsWith('climate.')));$('power').textContent=ac?'关闭':'开启';$('temp').textContent=ac&&Number.isFinite(temp)?temp+'°C':'—';$('detail').hidden=demo||!climate||!config.live;$('acInfo').textContent=demo?(ac?'模拟制冷 · 设定温度':'模拟关机'):climate?(statusText[climate.state]||climate.state)+(Number.isFinite(a.current_temperature)?' · 室温 '+a.current_temperature+'°C':''):(config.ac?'状态未知':'未接入');$('minus').disabled=locked||!ac||!(demo?temp>16:a?.target_temp_step>0&&temp-a.target_temp_step>=a.min_temp);$('plus').disabled=locked||!ac||!(demo?temp<30:a?.target_temp_step>0&&temp+a.target_temp_step<=a.max_temp)}
+if(!demo)$('note').textContent='点室温查看空调 · 暖光表示灯已开';render();setInterval(render,1500);
+</script></html>

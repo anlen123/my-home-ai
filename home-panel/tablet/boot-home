@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/bash
+if [[ -x "$HOME/pad-agent/agent-start" ]]; then "$HOME/pad-agent/agent-start"; fi
+exec "$HOME/start-ha" boot

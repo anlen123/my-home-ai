@@ -1,0 +1,7 @@
+app:
+  modules: [api, ws, xiaomi, mp4]
+api:
+  listen: '127.0.0.1:1984'
+  allow_paths: ['/', '/api/xiaomi', '/api/streams', '/api/ws', '/api/stream.mp4']
+log:
+  level: error

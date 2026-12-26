@@ -1,0 +1,9 @@
+title: 我家
+views:
+  - title: 全屋
+    path: home
+    type: panel
+    cards:
+      - type: iframe
+        url: /local/home-panel/index.html
+        aspect_ratio: 65%

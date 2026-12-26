@@ -1,0 +1,8 @@
+AI 合成 / 声音由 AI 转换，仅供私人家庭中控本地非商业使用。不是本人录音。
+声音模型：yu1大肥鱼（RVC v2，yu01.pth）by @铭言sir（https://space.bilibili.com/386992101）。模型未作修改。
+模型来源及使用声明：https://modelscope.cn/models/seed200/MYSIR_DFY_YU1
+依 CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）使用。演绎作品按相同方式共享。
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+作者尚未补充训练素材来源及授权范围。未经声音本人同意不得公开传播；禁止冒充、伪造言论、欺诈等用途。
+制作过程：以 Microsoft Edge TTS（zh-CN-XiaoxiaoNeural）合成固定语句，再使用 HuBERT、RMVPE 与 yu01 模型及配套索引在本机转换音色。调整响度及首尾留白，洗衣提醒重复三遍。播放无需联网。
+转换框架：RVC-Project / Retrieval-based-Voice-Conversion-WebUI（MIT），https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI

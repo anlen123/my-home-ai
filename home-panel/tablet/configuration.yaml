@@ -1,0 +1,22 @@
+homeassistant:
+  name: 我家
+  time_zone: Asia/Shanghai
+  unit_system: metric
+  country: CN
+http:
+  server_host: 127.0.0.1
+frontend:
+webhook:
+config:
+my:
+history:
+recorder:
+  purge_keep_days: 3
+lovelace:
+  dashboards:
+    tablet-home:
+      mode: yaml
+      title: 我家
+      icon: mdi:floor-plan
+      show_in_sidebar: true
+      filename: dashboard.yaml

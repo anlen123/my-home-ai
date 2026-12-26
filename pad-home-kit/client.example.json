@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "pad-home": {
+      "command": "C:/path/to/my-home-ai/.pad-mcp/Scripts/python.exe",
+      "args": ["-X", "utf8", "C:/path/to/my-home-ai/pad-home-kit/server.py"],
+      "env": {
+        "PAD_ADB": "C:/path/to/my-home-ai/home-panel/tablet/platform-tools/adb.exe",
+        "PAD_SERIAL": "REPLACE_WITH_YOUR_TABLET_SERIAL",
+        "PAD_WRITE": "0"
+      }
+    }
+  }
+}

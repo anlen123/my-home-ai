@@ -1,0 +1,8 @@
+vosk.js — vosk-browser 0.0.8, Ciaran O'Reilly, Apache License 2.0
+https://registry.npmjs.org/vosk-browser/-/vosk-browser-0.0.8.tgz
+npm archive SHA1 03b32e0e6a4c2dc5e9062fc0146f0cf58f5f21ea
+
+cn-0.22.tar.gz — Vosk small Chinese model 0.22, Alpha Cephei, Apache License 2.0
+https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip
+Original ZIP MD5 d1a8e82933dcc7632667c036b0bb3dbb
+Repacked into a gzip tar archive under model/ for vosk-browser. Model files unchanged.

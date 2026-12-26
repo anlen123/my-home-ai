@@ -1,0 +1,26 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -eu
+umask 077
+cd "$HOME/pad-agent"
+if [[ ${1:-} == melo || ${1:-} == sense ]]; then
+  for wait in 3 8 20 60; do
+    python "$1.py" >/dev/null 2>&1 || true
+    sleep "$wait"
+  done
+  exit 1
+fi
+if [[ ${1:-} != serve ]]; then
+  if [[ -f sense.py && -f sense/model.int8.onnx ]]; then
+    tmux has-session -t '=pad-sense' 2>/dev/null || tmux new-session -d -s pad-sense "$HOME/pad-agent/agent-start sense"
+  fi
+  if [[ -f melo.py && -f melo/model.onnx ]]; then
+    tmux has-session -t '=pad-melo' 2>/dev/null || tmux new-session -d -s pad-melo "$HOME/pad-agent/agent-start melo"
+  fi
+  tmux has-session -t '=pad-ai' 2>/dev/null || tmux new-session -d -s pad-ai "$HOME/pad-agent/agent-start serve"
+  exit 0
+fi
+export PROOT_NO_SECCOMP=1
+for wait in 3 8 20 60; do
+  proot-distro login padha --isolated --bind "$HOME/pad-agent:/agent" --work-dir /agent --env HOME=/agent --env PYTHONPATH=/agent/lib --env AGNO_TELEMETRY=false -- python3 /agent/app.py >/dev/null 2>&1 || true
+  sleep "$wait"
+done

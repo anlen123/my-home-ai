@@ -1,0 +1,14 @@
+/* Selected room: outline. Running state: fill. These are independent. */
+#zones button{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;background:#f0e9db;box-shadow:0 3px #d6cab6;color:#70563f;font-size:clamp(13px,1.26vw,17px);font-variant-numeric:tabular-nums}
+#zones button span{font-weight:800;font-size:.98em}#zones button[aria-pressed=true]{background:#f0e9db;color:#614632;outline:2px solid #23877a;outline-offset:-2px;box-shadow:0 3px #84b6a7}#zones button[aria-pressed=true]:before{content:none}
+[data-hvac-mode=cool]{--tint:#c5ecff;--edge:#78bedc;--air-ink:#0e537e}
+[data-hvac-mode=heat]{--tint:#ffdcc0;--edge:#eea070;--air-ink:#903b13}
+[data-hvac-mode=dry]{--tint:#e6ddff;--edge:#afa0d8;--air-ink:#584184}
+[data-hvac-mode=auto],[data-hvac-mode=heat_cool],[data-hvac-mode=fan_only]{--tint:#bcf0da;--edge:#7cc5ac;--air-ink:#14614d}
+#zones button[data-hvac-mode=unknown]{color:#938779;background:#efece8;box-shadow:0 3px #d1c9c0}
+#zones button[data-hvac-label]:not([data-hvac-label='']),body:not(.model) #map button.thermal[data-hvac-label]:not([data-hvac-label='']){background:var(--tint);color:var(--air-ink);box-shadow:0 3px var(--edge)}
+#zones button[data-hvac-label]:not([data-hvac-label='']):before{content:'';display:block;width:7px;height:7px;background:currentColor;border-radius:50%}
+body:not(.model) #map button.thermal{min-height:calc(clamp(35px,5.6cqw,46px) - 2px);padding-inline:calc(.7cqw - 1px) calc(1.25cqw - 1px)}@container (width < 600px){body:not(.model) #map button.thermal{min-height:calc(6.7cqw - 2px)}}body:not(.model) #map button.thermal[aria-pressed=true]{outline:2px solid #fffaf0;outline-offset:0}
+body:not(.model) #map button.thermal[data-hvac-label]:not([data-hvac-label='']){display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;column-gap:.3cqw;row-gap:0;padding:2px 1.3cqw;border-radius:16px;min-height:6.7cqw;line-height:1.08}
+#map .thermal .air-set{grid-column:1/-1;display:flex;gap:.35cqw;align-items:center;justify-content:center;font-size:clamp(10px,1.76cqw,16px);font-weight:750}#map .air-set[hidden]{display:none}#map .thermal .air-set svg{width:1.3em;height:1.3em;flex:none}
+#panelDialog .scene-line{display:flex;align-items:center;gap:12px;padding:9px 0}#panelDialog .scene-line span{flex:1;line-height:1.4;font-size:14px}#panelDialog .scene-line .primary{min-width:96px}

@@ -1,0 +1,14 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -eu
+umask 077
+cd "$HOME/pad-agent"
+read -rsp '请粘贴 DeepSeek 官方 API Key（输入不显示），按回车保存：' key
+printf '\n'
+if [[ ! $key =~ ^sk-[a-zA-Z0-9_-]{12,}$ ]]; then echo '格式不正确，未保存。'; exit 1; fi
+printf '%s' "$key" > deepseek.key.new
+unset key
+mv deepseek.key.new deepseek.key
+python -c 'import secrets,pathlib; p=pathlib.Path("pair"); p.write_text(str(10000000+secrets.randbelow(90000000))); print("小岛配对码（10 分钟有效）：",p.read_text())'
+rm -f paired paired-app
+./agent-start
+echo '密钥已保存在此平板。请回到中控，重新打开「小岛」输入配对码。'

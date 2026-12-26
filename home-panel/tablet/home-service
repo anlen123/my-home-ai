@@ -1,0 +1,35 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -eu
+umask 077
+cd "$HOME"
+url=http://127.0.0.1:8123/tablet-home/home
+ready(){ curl -fsS --max-time 4 -o /dev/null "$url"; }
+open_home(){ am start -n local.homepanel.tablet/.PanelActivity >/dev/null 2>&1 || termux-open-url "$url" com.android.chrome || true; }
+exec 9>"$HOME/.home-panel.lock"
+if ! flock -n 9; then exit 0; fi
+if ready 2>/dev/null; then open_home; exit 0; fi
+termux-wake-lock || true
+trap 'termux-wake-unlock || true' EXIT
+export PROOT_NO_SECCOMP=1
+"$HOME/video-service" 9>&- &
+video_pid=$!
+trap 'kill "$video_pid" 2>/dev/null || true; termux-wake-unlock || true' EXIT
+trap 'exit 0' INT TERM
+printf '家庭中控启动中，保留 Termux 后台运行，按 Ctrl+C 停止。\n'
+if [[ ${1:-} == boot ]]; then
+  (for n in {1..60}; do
+    if ready 2>/dev/null; then open_home; exit 0; fi
+    sleep 3
+  done) 9>&- &
+fi
+failures=0
+while (( failures < 4 )); do
+  if [[ -f ha-start.log && $(stat -c %s ha-start.log) -gt 5242880 ]]; then mv -f ha-start.log ha-start.previous.log; fi
+  started=$SECONDS
+  if proot-distro login padha --isolated --bind "$HOME/ha:/config" --work-dir /config --env HOME=/config --env TZ=Asia/Shanghai -- /usr/local/bin/python3 -m homeassistant --config /config >> "$HOME/ha-start.log" 2>&1; then exit 0; else rc=$?; fi
+  case $rc in 130|143) exit 0;; esac
+  if (( SECONDS-started>300 )); then failures=0; fi
+  failures=$((failures+1)); sleep $((5*failures))
+done
+printf '启动失败，请检查 ~/ha-start.log\n'
+exit 1
