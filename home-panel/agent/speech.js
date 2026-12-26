@@ -49,7 +49,7 @@
     // Start the first clause after one 3 s voice block, then prefetch during playback.
     if(load('voiceStyle','melo')==='fish'&&parts[0]?.length>13){
       const first=parts[0];
-      const cut=first.match(/^.{4,11}[，、：,]/u)?.[0].length||first.match(/^.{6,10}(?:大约|需要|因为|一周|[的了是在和有会])/u)?.[0].length;
+      const cut=first.match(/^.{4,11}[，、：,]/u)?.[0].length||first.match(/^.{6,11}?(?=大约|需要|因为|所以|但是|可以|主要|通常)/u)?.[0].length;
       if(cut&&first.length-cut>=3)parts.splice(0,1,first.slice(0,cut),first.slice(cut));
     }
     try{
@@ -59,7 +59,8 @@
         if(utterance!==request)return;
         if(!blob)throw Error('Audio unavailable');
         const url=URL.createObjectURL(blob),audio=request.audio=new Audio(url);
-        audio.playbackRate=1.18;audio.preservesPitch=true;
+        const dynamicFish=load('voiceStyle','melo')==='fish'&&!clips.has(parts[i].trim());
+        audio.playbackRate=dynamicFish?1.01:1.18;audio.preservesPitch=true;
         try{
           await new Promise((resolve,reject)=>{
             request.finish=audio.onended=resolve;audio.onerror=reject;

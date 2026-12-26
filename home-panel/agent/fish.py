@@ -30,7 +30,7 @@ class Converter:
         try:
             call(17,(V,),opts)  # no memory pattern or arena on the tablet
             call(19,(V,),opts)
-            for slot, value in [(23,1),(24,3),(25,1)]:
+            for slot, value in [(23,99),(24,4),(25,1)]:
                 call(slot,(V,I),opts,value)
             call(7,(V,P,V,V),self.env,bytes(ROOT/'fish3.onnx'),opts,c.byref(self.session))
         finally:

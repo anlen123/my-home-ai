@@ -81,7 +81,8 @@ def render(text, fish=False):
             raise ValueError('Melo initialization failed')
     text = re.sub(r'[*_#`~]', '', text).replace('°C', '度').replace('℃', '度').replace('°', '度')
     text = re.sub(r'(\d+(?:\.\d+)?)%', r'百分之\1', text)
-    audio = generate(engine, text.encode(), 0, .98)
+    # Synthesize closer to the final talking speed to avoid an extra 3s conversion block.
+    audio = generate(engine, text.encode(), 0, 1.15 if fish else .98)
     if not audio:
         raise ValueError('Empty speech')
     try:
