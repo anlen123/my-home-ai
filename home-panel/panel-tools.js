@@ -5,7 +5,7 @@ const clock=document.createElement('button');clock.id='clock';clock.title='万�
 clock.append(bar.querySelector('time'),$('date'));bar.prepend(clock);
 clock.insertAdjacentHTML('afterend','<button id="weather">设置天气</button><button id="scenes">场景</button><button id="monitor">客厅摄像</button><button id="standby">屏保</button>');
 bar.insertAdjacentHTML('beforeend','<button id="fs"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/></svg><span>全屏</span></button>');
-document.body.insertAdjacentHTML('beforeend',`<dialog id="panelDialog"><section><b id="heading"></b><button id="done">关闭</button></section><div id="content"></div></dialog><button id="sleep" hidden aria-label="唤醒中控"><time></time><div></div><small></small></button>`);
+document.body.insertAdjacentHTML('beforeend',`<dialog id="panelDialog"><section><b id="heading"></b><button id="done">关闭</button></section><div id="content"></div></dialog><button id="sleep" hidden aria-label="唤醒中控"><time></time><div></div><small></small><span id="guestWifi" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8Q12 0 22 8M5 12Q12 6 19 12M8.5 16Q12 13 15.5 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.6" fill="currentColor"/></svg><span id="wifiName"></span><span id="wifiPass"></span></span></button>`);
 const dlg=$('panelDialog'),content=$('content');
 function showPanel(title){$('heading').textContent=title;content.replaceChildren();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 $('done').onclick=()=>dlg.close();
@@ -52,8 +52,16 @@ function sleepClock(d=new Date()){
  s.style.setProperty('--sx',((m%5)-2)*1.5+'vw');s.style.setProperty('--sy',((m%7)-3)*1.25+'vh');
  s.querySelector('.night-art').setAttribute('preserveAspectRatio',innerWidth<innerHeight?'xMaxYMid slice':'xMidYMid slice');
 }
-function enterSleep(){if(dlg.open)dlg.close();sleepClock();$('sleep').hidden=false;$('sleep').focus({preventScroll:true})}
-$('sleep').onclick=e=>{e.stopPropagation();lastUse=Date.now();$('sleep').hidden=true};
+async function guestWifi(){
+ const auth=load('isleAuth','');if(demo||!auth)return;
+ try{
+  const response=await fetch('http://127.0.0.1:1987/guest-wifi',{method:'POST',headers:{'Content-Type':'application/json','X-Pad-Chat':'1'},body:JSON.stringify({auth}),signal:AbortSignal.timeout(4000)});
+  const data=await response.json();if($('sleep').hidden||!data.ssid||!data.password)return;
+  $('wifiName').textContent=data.ssid;$('wifiPass').textContent='密码 '+data.password;$('guestWifi').hidden=false;
+ }catch{/* Keep the clock available while the local service is starting. */}
+}
+function enterSleep(){if(dlg.open)dlg.close();sleepClock();$('sleep').hidden=false;$('sleep').focus({preventScroll:true});guestWifi()}
+$('sleep').onclick=e=>{e.stopPropagation();lastUse=Date.now();$('sleep').hidden=true;$('guestWifi').hidden=true;$('wifiName').textContent=$('wifiPass').textContent=''};
 for(const type of ['pointerdown','pointerup','keydown','wheel'])document.addEventListener(type,()=>lastUse=Date.now(),{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{lastUse=Date.now();stayAwake();if(!document.hidden)updateWeather()});
 $('standby').onclick=()=>{showPanel('屏保与常亮');el('p','按日出、日落和天气切换风景，时钟每分钟移位，每 10 分钟换边。轻触唤醒，不改系统亮度。');const choices=el('div','',content,'options');for(const minutes of [1,3,5,10,30,0])action(minutes?minutes+' 分钟':'跟随系统',()=>{delay=minutes;store('delay',delay);stayAwake();$('standby').click()},choices,delay===minutes?'on':'');el('p',lock&&!lock.released?'页面常亮已生效 · 长时间使用建议连接电源':'常亮未生效，系统可能先锁屏。');action('立即进入屏保',enterSleep,content,'primary')};

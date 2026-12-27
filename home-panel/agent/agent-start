@@ -20,7 +20,9 @@ if [[ ${1:-} != serve ]]; then
   exit 0
 fi
 export PROOT_NO_SECCOMP=1
+PAD_LAN_URL=http://127.0.0.1:19119/v1
+if [[ -s lan-url.local.txt ]]; then PAD_LAN_URL=$(cat lan-url.local.txt); fi
 for wait in 3 8 20 60; do
-  proot-distro login padha --isolated --bind "$HOME/pad-agent:/agent" --work-dir /agent --env HOME=/agent --env PYTHONPATH=/agent/lib --env AGNO_TELEMETRY=false -- python3 /agent/app.py >/dev/null 2>&1 || true
+  proot-distro login padha --isolated --bind "$HOME/pad-agent:/agent" --work-dir /agent --env PAD_LAN_URL="$PAD_LAN_URL" --env HOME=/agent --env PYTHONPATH=/agent/lib --env AGNO_TELEMETRY=false -- python3 /agent/app.py >/dev/null 2>&1 || true
   sleep "$wait"
 done

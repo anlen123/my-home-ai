@@ -21,6 +21,11 @@ __pycache__/
 *.png
 *.jpg
 *.webp
+!docs/screenshots/*.webp
+**/guest-wifi.json*
+**/provider
+**/provider.new
+*.sock
 **/signing/
 **/.storage/
 **/paired*

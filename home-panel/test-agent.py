@@ -8,7 +8,7 @@ with sync_playwright() as p:
         if r.request.url=='http://127.0.0.1:1987/ready':return r.fulfill(json={'ready':True},headers={'Access-Control-Allow-Origin':'http://127.0.0.1:8123'})
         if r.request.url=='http://127.0.0.1:1987/chat':
             if op=='query':
-                return r.fulfill(json={'text':'23度'},headers={'Access-Control-Allow-Origin':'http://127.0.0.1:8123'})
+                return r.fulfill(json={'text':'23度','sources':[{'title':'示例来源','url':'https://example.com/'}]},headers={'Access-Control-Allow-Origin':'http://127.0.0.1:8123'})
             if op=='interrupt':
                 t.evaluate("window.dispatchEvent(new CustomEvent('pad-voice',{detail:''}))")
             return r.fulfill(json={'text':'ok','proposal':{'operation':op if op!='interrupt' else 'lights','scene':'睡眠' if op=='edit' else '','values':[0,-1]+[0]*13}},headers={'Access-Control-Allow-Origin':'http://127.0.0.1:8123'})
@@ -27,4 +27,5 @@ with sync_playwright() as p:
     t.evaluate('''()=>{window.followed=0;padVoice.follow=()=>followed++;store('talkBack',true);window.padSpeak=(text,done)=>{window.spoken=done;return true};window.dispatchEvent(new CustomEvent('pad-voice',{detail:'主卧几度'}))}''')
     t.wait_for_function('typeof window.spoken==="function"');assert t.evaluate('followed')==0
     t.evaluate('spoken()');assert t.evaluate('followed')==1
+    t.click('.webRefs summary');assert 'https://example.com/' in t.locator('.webRefs').inner_text()
     print('mock UI interrupt + direct edit + light + follow after speech OK');b.close()

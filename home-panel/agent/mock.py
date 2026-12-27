@@ -6,7 +6,7 @@ async def test():
     calls=[]
     async def answer(req):
         data=await req.json()
-        assert {x['function']['name'] for x in data['tools']} >= {'status','propose','devices','schedule','control_devices','cancel_schedule','preference','custom_scene','list_rules'}
+        assert {x['function']['name'] for x in data['tools']} >= {'status','propose','devices','schedule','control_devices','cancel_schedule','preference','custom_scene','list_rules','web_search','web_read'}
         message={'role':'assistant','content':'等待确认'}
         if len(calls)<2:
             name=['status','propose'][len(calls)]

@@ -49,7 +49,7 @@
    case 'custom_delete':return '删除场景「'+p.name+'」\n'+describe(s.extras[p.name]);
    case 'schedule':return '授权自动执行 · 北京时间\n'+describe(p)+'\n仅在中控页面运行时生效。到时不再确认，错过不补执行。';
    case 'cancel':return '删除自动任务\n'+describe(s.jobs.find(j=>j.id===p.id));
-   case 'memory':return (p.value?'保存偏好（后续对话会提供给 DeepSeek）':'忘记偏好')+'\n'+p.name+'：'+(p.value||s.memory[p.name]);
+   case 'memory':return (p.value?'保存偏好（后续对话会提供给当前选择的模型）':'忘记偏好')+'\n'+p.name+'：'+(p.value||s.memory[p.name]);
    default:throw Error('未知操作')
   }
  }

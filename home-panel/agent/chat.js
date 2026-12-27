@@ -79,7 +79,7 @@
   const postpone=()=>{clearTimeout(idle);idle=setTimeout(collapse,15000)};
   function collapse(){
    if(!live())return;
-   if(current||input.value||padSpeaking()||['awake','recognizing','loading'].includes(padVoice.state)){postpone();return}
+   if(current||input.value||feed.querySelector('details[open]')||padSpeaking()||['awake','recognizing','loading'].includes(padVoice.state)){postpone();return}
    dlg.close();
   }
   const events=new AbortController(),opts={signal:events.signal};
@@ -101,8 +101,22 @@
     if(r.settings){location.reload();return}
     if(load('autoWake',true))padVoice.start();
    }
-   input.placeholder='想问点什么？';input.inputMode='text';sendBtn.textContent='发送';
-   more.title='语音设置 · 指令直接执行，对话由 DeepSeek 处理';
+   input.placeholder='问小岛，或说“联网查一下…”';input.inputMode='text';sendBtn.textContent='发送';
+   more.title='语音与模型设置';
+   const group=el('div','',suggest,'providerChoice');group.setAttribute('role','group');group.setAttribute('aria-label','模型服务');
+   const lan=action('局域网 · Auto',()=>selectProvider('lan'),group),official=action('DeepSeek 官方',()=>selectProvider('deepseek'),group);
+   function markProvider(provider){lan.setAttribute('aria-pressed',provider==='lan');official.setAttribute('aria-pressed',provider==='deepseek')}
+   markProvider(r.provider||'lan');
+   async function selectProvider(provider){
+    if(current||!live())return;
+    padVoice.leave();disable(true);
+    try{
+     const saved=await request('provider',{provider});if(!live())return;
+     if(saved.error||!saved.provider)return say(saved.error||'切换失败，请重新打开助手。');
+     markProvider(saved.provider);history.length=0;
+     say(saved.provider==='lan'?'已切换到局域网 · group/auto。':'已切换到 DeepSeek 官方 · deepseek-v4-flash。');
+    }catch{if(live())say('切换未确认，请重新打开助手。')}finally{if(live())disable(false)}
+   }
    const speak=action('',()=>{store('talkBack',!load('talkBack',false));updateSound()},suggest);
    function updateSound(){speak.textContent=load('talkBack',false)?'回答播报：开':'回答播报：关'}updateSound();
    const voiceChoice=action('',()=>{store('voiceStyle',load('voiceStyle','melo')==='fish'?'melo':'fish');voiceTitle()},suggest);
@@ -135,9 +149,15 @@
     if(!live()||signal.aborted)return;if(pairing||r.pair||r.setup)return setup(r);
     const answer=r.proposal?await apply(r.proposal,state,signal):r.text;
     if(!live()||signal.aborted)return;
-    say(answer);history.push('用户：'+text,'小岛：'+answer);
+    const bubble=say(answer);
+    if(r.sources?.length){
+     const refs=el('details','',bubble,'webRefs');el('summary','联网来源 · '+r.sources.length,refs);
+     for(const [i,src] of r.sources.entries())el('div',`[${i+1}] ${src.title}\n${src.url}`,refs);
+     refs.ontoggle=()=>{postpone();if(refs.open)feed.scrollTop+=refs.getBoundingClientRect().top-feed.getBoundingClientRect().top};
+    }
+    history.push('用户：'+text,'小岛：'+(r.sources?.length?'已联网查询，回答不作为设备指令。':answer));
     const follow=()=>{if(live()&&id===generation&&!signal.aborted){postpone();if(voice)padVoice.follow()}};
-    const spoken=answer.replace(/```[\s\S]*?```/g,'代码请看屏幕。').replace(/https?:\/\/\S+/g,'链接请看屏幕。').replace(/[*_#`~]/g,'').slice(0,240);
+    const spoken=r.raw_web?'已找到网页，模型暂不可用，请看屏幕。':answer.replace(/\[\d+\]/g,'').replace(/```[\s\S]*?```/g,'代码请看屏幕。').replace(/https?:\/\/\S+/g,'链接请看屏幕。').replace(/[*_#`~]/g,'').slice(0,240);
     if(!load('talkBack',false)||!window.padSpeak(spoken,follow))follow()
    }catch{if(live()&&!signal.aborted)say('请求未完成，请检查连接。')}
    finally{wait.remove();if(current===turn){current=null;if(live())disable(false)}}
