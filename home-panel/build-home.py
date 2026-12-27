@@ -11,10 +11,12 @@ def section(start, end, replacement):
 
 if live and 'switch.example_light_' in html:
     raise SystemExit('Replace example entities in v2.local.html before --live')
+if live and (html.count('class="glow"') != 15 or html.partition('const config=')[2].partition(']')[0].count('switch.') != 15):
+    raise SystemExit('Expected 15 light switches and matching glow elements; see README.md')
 html=html.replace('live:false', 'live:true' if live else 'live:false').replace('我家  /  02','我家')
 html=html.replace('点室温查看空调 · 暖光表示灯已开','点灯名直接开关 · 点室温切换空调').replace('点房间预览照明','点灯名切换照明')
 section('const groups=', 'function flip(', '''// Array order follows the tested device bindings and matching SVG light masks.
-const fixtures=[["门口射灯", 22, 36], ["主卧灯", 13, 13], ["主卫灯带", 37, 14], ["主卫灯", 37, 30], ["次卧灯", 13, 70], ["电视墙", 57, 14], ["沙发射灯", 78, 13], ["阳台射灯", 88, 30], ["客厅大灯", 57, 31], ["厨房灯", 61, 83], ["餐桌灯", 61, 66], ["书房灯", 86, 67], ["玄关主灯", 36, 69], ["玄关射灯", 36, 84], ["洗漱台灯", 12, 52], ["过道灯", 36, 51]];
+const fixtures=[["门口射灯", 22, 36], ["主卧灯", 13, 13], ["主卫灯带", 37, 14], ["主卫灯", 37, 30], ["次卧灯", 13, 70], ["电视墙", 57, 14], ["沙发射灯", 78, 13], ["阳台射灯", 88, 30], ["客厅大灯", 57, 31], ["厨房灯", 61, 83], ["餐桌灯", 61, 66], ["书房灯", 86, 67], ["玄关射灯", 36, 70], ["洗漱台灯", 12, 52], ["过道灯", 36, 51]];
 const lights=fixtures.map((_,i)=>demo&&[1,8,9,10,12].includes(i));
 ''')
 section('function choose(', 'let ac=', '')

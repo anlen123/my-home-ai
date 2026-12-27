@@ -11,7 +11,7 @@ with sync_playwright() as p:
                 return r.fulfill(json={'text':'23度'},headers={'Access-Control-Allow-Origin':'http://127.0.0.1:8123'})
             if op=='interrupt':
                 t.evaluate("window.dispatchEvent(new CustomEvent('pad-voice',{detail:''}))")
-            return r.fulfill(json={'text':'ok','proposal':{'operation':op if op!='interrupt' else 'lights','scene':'睡眠' if op=='edit' else '','values':[0,-1]+[0]*14}},headers={'Access-Control-Allow-Origin':'http://127.0.0.1:8123'})
+            return r.fulfill(json={'text':'ok','proposal':{'operation':op if op!='interrupt' else 'lights','scene':'睡眠' if op=='edit' else '','values':[0,-1]+[0]*13}},headers={'Access-Control-Allow-Origin':'http://127.0.0.1:8123'})
         r.abort()
     t.route('**/*',serve);t.goto('http://127.0.0.1:8123/index.html')
     t.evaluate('''()=>{window.calls=[];const ha=document.createElement('home-assistant');ha.hass={connected:true,states:Object.fromEntries(config.lights.map(id=>[id,{state:'on',attributes:{}}])),callService:(...args)=>calls.push(args)};document.body.append(ha)}''')
@@ -21,7 +21,7 @@ with sync_playwright() as p:
         assert t.locator('.proposal').count()==0
         assert t.evaluate('calls.length')==(1 if op=='lights' else 0)
         if op=='interrupt':assert t.evaluate('load("plan2",null)') is None
-        else:assert t.evaluate('load("plan2",null)')==[0,-1]+[0]*14
+        else:assert t.evaluate('load("plan2",null)')==[0,-1]+[0]*13
     assert t.evaluate("calls[0][1]==='turn_off' && calls[0][2].entity_id.join()===config.lights[1]")
     op='query'
     t.evaluate('''()=>{window.followed=0;padVoice.follow=()=>followed++;store('talkBack',true);window.padSpeak=(text,done)=>{window.spoken=done;return true};window.dispatchEvent(new CustomEvent('pad-voice',{detail:'主卧几度'}))}''')

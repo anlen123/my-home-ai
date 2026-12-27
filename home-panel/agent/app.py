@@ -29,7 +29,7 @@ def make_mcp(snapshot, proposals):
     server = FastMCP('pad-home', log_level='ERROR')
     lights = snapshot['lights']
     scenes = snapshot['scenes']
-    if len(lights) != 16 or list(scenes) != SCENES or any(len(x) != 16 for x in scenes.values()):
+    if len(lights) != 15 or list(scenes) != SCENES or any(len(x) != len(lights) for x in scenes.values()):
         raise ValueError('mapping')
 
     @server.tool()
@@ -54,7 +54,7 @@ def make_mcp(snapshot, proposals):
                 raise ValueError('执行场景不能附加改动')
         elif not changes or changes.keys() - lights.keys() or not all(v in VALUES for v in changes.values()):
             raise ValueError('请检查准确的灯名和动作')
-        base = [0]*16 if operation == 'lights' or replace else scenes[scene].copy()
+        base = [0]*len(lights) if operation == 'lights' or replace else scenes[scene].copy()
         for name, v in changes.items():
             base[list(lights).index(name)] = VALUES[v]
         proposal = {'operation': operation, 'scene': scene, 'values': base}

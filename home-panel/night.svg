@@ -6,11 +6,18 @@
  <linearGradient id="n-roof" x2="0" y2="1"><stop stop-color="#744d4d"/><stop offset="1" stop-color="#392f3b"/></linearGradient>
  <g id="n-fir"><path d="M0 3V-87" stroke="#0b202d" stroke-width="6"/><path d="M0-104L-13-67-7-69-20-44-11-47-27-16-8-21 0-17 27-20 13-45 20-42 8-68 14-65Z" fill="currentColor"/></g>
  <path id="n-star" d="M0-6Q0 0 5 0Q0 0 0 6Q0 0-5 0Q0 0 0-6" fill="#a8c4c2"/>
+ <g id="n-cloud" fill="currentColor"><path d="M0 30C-4 11 18 0 36 7C44-28 104-31 117 4C149-8 183 4 184 30Q184 44 160 44H22Q0 44 0 30Z"/></g>
+ <pattern id="n-rain" width="139" height="102" patternUnits="userSpaceOnUse"><path d="M20 5l-7 18m54 26-5 13m40 13-6 16m36-72-4 10" stroke="#d6f2fa" stroke-width="2" stroke-linecap="round" opacity=".48"/></pattern>
+ <pattern id="n-snow" width="137" height="122" patternUnits="userSpaceOnUse" fill="#f6ffff"><circle cx="15" cy="42" r="2.7"/><circle cx="119" cy="77" r="1.8"/><circle cx="86" cy="13" r="3"/><circle cx="51" cy="103" r="2"/></pattern>
+ <linearGradient id="n-mist" x2="0" y2="1"><stop stop-color="#c6d8da" stop-opacity="0"/><stop offset=".68" stop-color="#c6d8da" stop-opacity=".65"/><stop offset="1" stop-color="#c6d8da" stop-opacity="0"/></linearGradient>
 </defs>
 <rect width="1200" height="640" fill="url(#n-sky)"/>
 <g class="starlight"><use href="#n-star" x="159" y="161"/><use href="#n-star" x="409" y="85"/><use href="#n-star" x="652" y="169"/><use href="#n-star" x="1054" y="118"/><use href="#n-star" x="950" y="268"/><use href="#n-star" x="97" y="358"/><use href="#n-star" x="760" y="252"/></g>
 <path stroke="#83a3ae" stroke-linecap="round" stroke-width="2.4" d="M77 126h.1M198 204h.1M274 99h.1M531 136h.1M827 95h.1M1130 175h.1M769 138h.1M605 92h.1M1027 226h.1M813 212h.1M1111 316h.1M137 244h.1M284 142h.1M687 274h.1M964 104h.1M731 85h.1M579 197h.1M737 316h.1M57 302h.1M194 322h.1M654 356h.1"/>
 <g class="night-moon"><circle cx="901" cy="174" r="166" fill="url(#n-halo)"/><path fill="#d3c4a1" d="M915 130a47 47 0 1 0 30 64 42 42 0 0 1-30-64Z"/><use href="#n-star" x="937" y="153"/></g>
+<g class="day-sun"><circle cx="900" cy="177" r="149" fill="url(#n-halo)"/><circle cx="900" cy="177" r="52" fill="#ffe2a3"/><circle cx="900" cy="177" r="64" stroke="#ffefbb" stroke-opacity=".3" fill="none" stroke-width="2"/></g>
+<g class="sky-clouds"><use href="#n-cloud" transform="translate(731 195) scale(1.14)"/><use href="#n-cloud" transform="translate(985 120) scale(.86)"/><use href="#n-cloud" transform="translate(156 141) scale(.74)"/><use href="#n-cloud" transform="translate(495 105) scale(.46)"/></g>
+<g class="sky-overcast"><use href="#n-cloud" transform="translate(565 155) scale(1.65)"/><use href="#n-cloud" transform="translate(870 97) scale(2.14)"/><use href="#n-cloud" transform="translate(79 71) scale(1.32)"/></g>
 <path fill="#264056" d="M0 364Q113 281 222 394T412 412Q568 363 645 390C764 399 756 268 854 319S953 392 1020 331T1200 292V510H0Z"/>
 <path fill="#182f43" d="M0 327Q139 364 202 433T427 457Q548 416 635 450C782 466 753 331 866 379S1050 397 1200 327V517H0Z"/>
 <path fill="#122636" d="M0 390Q113 410 212 462L481 487H0M1200 367L927 461 723 488H1200"/>
@@ -22,4 +29,7 @@
 <g transform="translate(820 385)"><path d="M0 76V29L38-8 125 28V76Z" fill="#25303c"/><path d="M79 5v-30h14v36" fill="#452f30"/><path d="M36-17H102L137 34H66Z" fill="url(#n-roof)"/><path d="M0 76V31L36-9 69 31V76" fill="#474045"/><path d="M-7 33L36-15 75 33" stroke="#8e6b57" fill="none" stroke-width="6" stroke-linecap="round"/><path d="M12 75V43H30V75M40 43h18v19H40ZM80 42H108V61H80Z" fill="#d29a63"/><path d="M49 43v19m-9-10h18m31-10v19m10-19v19m-19-9h28" stroke="#684b42" stroke-width="2"/><circle cx="36" cy="22" r="6" fill="#d9a96a"/><circle cx="39" cy="49" r="57" fill="url(#n-halo)"/></g>
 <path d="M0 480Q51 453 147 481T329 506L293 523 0 543M0 640V534Q159 510 342 585L565 640M1200 640V483Q1154 496 1110 540Q960 540 820 640" fill="#091925"/>
 <g color="#091925"><use href="#n-fir" transform="translate(73 525) scale(1.32)"/><use href="#n-fir" transform="translate(131 544) scale(1.09)"/><use href="#n-fir" transform="translate(205 559) scale(.72)"/><use href="#n-fir" transform="translate(1160 542) scale(1.58)"/></g>
+<rect class="sky-haze" width="1200" height="640" fill="url(#n-mist)"/>
+<rect class="sky-rain" x="-160" y="-102" width="1520" height="850" fill="url(#n-rain)"/>
+<rect class="sky-snow" x="-137" y="-122" width="1500" height="900" fill="url(#n-snow)"/>
 </svg>

@@ -5,7 +5,7 @@
 #world[hidden],#world #map svg,#world #map button.thermal{display:none!important}
 #world #map{position:absolute;inset:0;width:100%;margin:0;filter:none;pointer-events:none;z-index:2}
 #world #map button.circuit,#world .wind{position:absolute;left:var(--x)!important;top:var(--y)!important;translate:-50% -50%;width:max-content;white-space:nowrap}
-#world #map button.circuit{pointer-events:auto;min-height:clamp(32px,5.2cqw,44px);font-size:clamp(12px,1.98cqw,17px);padding:0 clamp(6px,1.1cqw,11px);gap:4px;letter-spacing:0}
+#world #map button.circuit{pointer-events:auto;min-height:clamp(30px,calc(5.2cqw - 4px),40px);font-size:clamp(12px,1.98cqw,17px);padding:0 clamp(4px,calc(1.1cqw - 2px),9px);gap:4px;letter-spacing:0}
 #world #map button.circuit:before{width:7px;height:7px}
 #world .leader,#world .wind{pointer-events:none;z-index:1}
 #world .leader{position:absolute;left:0;top:0;height:2px;transform-origin:left center;background:#fffcdf;box-shadow:0 0 3px #102a39}

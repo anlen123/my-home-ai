@@ -45,7 +45,7 @@
    try{return await isleTools.commit(p,before,signal)}catch{return '操作未完成，请检查设备或配置。'}
   }
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-  if((op!=='lights'&&i<0)||!Array.isArray(v)||v.length!==16||!v.every(n=>[-1,0,1].includes(n))||!config.lights.every(id=>/^switch\./.test(id))||new Set(config.lights).size!==16)return '灯光配置异常。';
+  if((op!=='lights'&&i<0)||!Array.isArray(v)||v.length!==fixtures.length||!v.every(n=>[-1,0,1].includes(n))||!config.lights.every(id=>/^switch\./.test(id))||new Set(config.lights).size!==fixtures.length)return '灯光配置异常。';
   if(op!=='lights'&&(!same(plan(i),before.scenes[scene])||op==='run'&&!same(v,plan(i))))return '场景已变化，请重说。';
   if(op==='edit'){
    store('plan'+i,v);return same(load('plan'+i,null),v)?scene+'已保存。':'未能保存。'

@@ -41,7 +41,16 @@ function createView(T){
    if(op==='M'){start=arg.trim().split(/ +/).map(Number);[x,z]=start;continue}
    const [u,v]=op==='Z'?start:op==='H'?[+arg,z]:[x,+arg];
    const line=[(x+u)/2,(z+v)/2,Math.abs(u-x)||4,Math.abs(v-z)||4];
-   box(...line,82,0,glass);box(...line,2.5,81,edge);box(u,v,2,2,82,0,glass);x=u;z=v;
+   if(node.id==='outline'&&z===580&&v===580){
+    for(const [left,right] of [[20,244],[326,780]]){
+     box((left+right)/2,580,right-left,4,82,0,glass);
+     box((left+right)/2,580,right-left,4,2.5,81,edge);
+    }
+    box(285,580,82,5,3,0,'#f1cf87');
+    box(244,539,5,82,68,0,'#ae7043');box(244,539,6,82,3,68,'#ecc896');
+    box(250,508,7,9,4,32,'#ffd677');
+   }else{box(...line,82,0,glass);box(...line,2.5,81,edge)}
+   box(u,v,2,2,82,0,glass);x=u;z=v;
   }
  }
  const fabric='#e5dacf',blue='#628897',oak='#ac8058';

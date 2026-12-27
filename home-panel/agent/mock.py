@@ -17,9 +17,9 @@ async def test():
     app=web.Application();app.router.add_post('/chat/completions',answer)
     runner=web.AppRunner(app);await runner.setup();await web.TCPSite(runner,'127.0.0.1',1988).start()
     model=OpenAIChat(id='mock',api_key='local',base_url='http://127.0.0.1:1988',max_retries=0)
-    data=dict(lights={'主卧灯':'on',**{str(i):'off' for i in range(15)}},scenes={k:[1]*16 for k in SCENES},temperatures={})
+    data=dict(lights={'主卧灯':'on',**{str(i):'off' for i in range(14)}},scenes={k:[1]*15 for k in SCENES},temperatures={})
     result=await chat(dict(snapshot=data,message='睡眠只关主卧灯'),model)
-    assert result['proposal']['values']==[-1]+[0]*15 and len(calls)==3, result
+    assert result['proposal']['values']==[-1]+[0]*14 and len(calls)==3, result
     print('Agno -> MCP status + edit OK')
     await runner.cleanup()
 asyncio.run(test())

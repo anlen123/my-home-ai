@@ -44,16 +44,20 @@ body{background:radial-gradient(ellipse at 32% 55%,#293843 0%,#131e29 53%,#0d151
 <g class="glow"><ellipse cx="488" cy="498" rx="106" ry="85" fill="url(#lamp)"/></g>
 <g class="glow"><ellipse cx="488" cy="396" rx="106" ry="85" fill="url(#lamp)"/></g>
 <g class="glow"><ellipse cx="688" cy="402" rx="106" ry="85" fill="url(#lamp)"/></g>
-<g class="glow"><ellipse cx="288" cy="414" rx="106" ry="85" fill="url(#lamp)"/></g>
-<g class="glow"><ellipse cx="288" cy="504" rx="106" ry="85" fill="url(#lamp)"/></g>
+<g class="glow"><ellipse cx="288" cy="420" rx="106" ry="85" fill="url(#lamp)"/></g>
 <g class="glow"><ellipse cx="96" cy="312" rx="106" ry="85" fill="url(#lamp)"/></g>
-<g class="glow"><ellipse cx="288" cy="306" rx="106" ry="85" fill="url(#lamp)"/></g><g id="walls" fill="none" stroke="#dde6e4" stroke-width="7"><use href="#outline"/><path d="M200 20V184M200 230V580M20 365H155M200 250H370M370 20V270M370 326V580M370 330H580M625 330H780M600 378V580"/></g></svg></div><p id="note">点室温选择空调 · 点房间预览照明</p></div>
+<g class="glow"><ellipse cx="288" cy="306" rx="106" ry="85" fill="url(#lamp)"/></g><g id="walls" fill="none" stroke="#dde6e4" stroke-width="7"><use href="#outline"/><path d="M200 20V184M200 230V580M20 365H155M200 250H370M370 20V270M370 326V580M370 330H580M625 330H780M600 378V580"/></g><g id="entryDoor" aria-label="入户门">
+<path d="M244 580H326" stroke="#deb676" stroke-width="9"/>
+<path d="M326 580A82 82 0 0 0 244 498V580Z" fill="#ffdb813b" stroke="#ffe6a6" stroke-width="2.5" stroke-dasharray="5 3"/>
+<path d="M244 580V498" stroke="#573820" stroke-width="10"/><path d="M244 580V498" stroke="#e2a967" stroke-width="6"/>
+<path d="M244 508H254V516" fill="none" stroke="#ffe090" stroke-width="3.5" stroke-linecap="round"/>
+</g></svg></div><p id="note">点室温选择空调 · 点房间预览照明</p></div>
 <aside><article><section><b>米家照明</b><small id="count"></small></section><p id="summary"></p><button id="off">关闭所有示例灯</button></article>
 <article><section><b>美的空调</b><button id="power"></button></section><div id="zones" aria-label="选择空调"></div><footer><button id="minus" aria-label="降低温度">−</button><strong id="temp"></strong><button id="plus" aria-label="提高温度">+</button></footer><section><p id="acInfo"></p><button hidden id="detail" style="flex-shrink:0;padding:6px 10px">模式与风速</button></section></article>
 <article><section><b>美的洗衣机</b><span id="wash">未接入</span></section><p id="remain">等待绑定运行状态和剩余时间</p></article></aside></main>
 <script>
 // 部署在 HA 同源 iframe 后填入实体，核对状态后再启用控制。
-const config={live:false,lights:["switch.example_light_01", "switch.example_light_02", "switch.example_light_03", "switch.example_light_04", "switch.example_light_05", "switch.example_light_06", "switch.example_light_07", "switch.example_light_08", "switch.example_light_09", "switch.example_light_10", "switch.example_light_11", "switch.example_light_12", "switch.example_light_13", "switch.example_light_14", "switch.example_light_15", "switch.example_light_16"],air:['climate.example_living','climate.example_main','climate.example_guest','climate.example_study'],get ac(){return this.air[selected]},washer:'sensor.example_washer_status',remaining:'sensor.example_washer_time_remaining'};
+const config={live:false,lights:["switch.example_light_01", "switch.example_light_02", "switch.example_light_03", "switch.example_light_04", "switch.example_light_05", "switch.example_light_06", "switch.example_light_07", "switch.example_light_08", "switch.example_light_09", "switch.example_light_10", "switch.example_light_11", "switch.example_light_12", "switch.example_light_14", "switch.example_light_15", "switch.example_light_16"],air:['climate.example_living','climate.example_main','climate.example_guest','climate.example_study'],get ac(){return this.air[selected]},washer:'sensor.example_washer_status',remaining:'sensor.example_washer_time_remaining'};
 const $=id=>document.getElementById(id), demo=window.parent===window.self;
 const groups=[];
 const names=groups.map(g=>g[0]),lights=Array(16).fill(false);for(const i of [1,8,9,10,12])lights[i]=true;

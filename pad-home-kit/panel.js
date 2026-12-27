@@ -2,8 +2,8 @@ async ({op, index, value, expected}) => {
   const names = fixtures.map(x => x[0]);
   const ids = config.lights;
   if (demo || !config.live || !host()?.connected) throw Error('中控未连接');
-  if (names.length !== 16 || new Set(names).size !== 16 || ids.length !== 16 ||
-      new Set(ids).size !== 16 || !ids.every(id => /^switch\.[a-z0-9_]+$/.test(id)) ||
+  if (names.length !== 15 || new Set(names).size !== names.length || ids.length !== names.length ||
+      new Set(ids).size !== names.length || !ids.every(id => /^switch\.[a-z0-9_]+$/.test(id)) ||
       presets.join('/') !== '回家/离家/睡眠/观影') throw Error('面板映射不兼容');
   const states = () => ids.map(id => read(id)?.state ?? 'unavailable');
   const snapshot = () => ({names, ids, scenes: presets.map((_, i) => plan(i)), states: states()});

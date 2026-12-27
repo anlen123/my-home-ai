@@ -8,8 +8,8 @@
 
 ## 修改与发布（有原工程时）
 
-- `tablet/v2.html` 是底图；`build-home.py` 组装控制页；`model.js/.css` 负责 3D；`panel-tools.js/.css` 管场景、天气日历、全屏屏保和视频；`island.js/.css` 管海岛风快捷入口。不要只改生成文件 `tablet/home.html`。保留 16 路直控、四房温度、顶部场景布局及右侧快捷入口；图标避免遮挡按钮，检查横屏可视高度而不是只看 iframe 高度。
-- `plan(i)` 的顺序是回家、离家、睡眠、观影；16 个值与 fixtures 同序，1 开、-1 关、0 保持。Chrome 对应源中的 `pad.plan0`…`pad.plan3` 覆盖源码默认值。用户改配置用面板或 MCP，不用重编译。调整灯序需同步迁移保存值。不要清浏览器数据、切换源或覆盖 `pad.city`。天气检查城市与预报缓存，不能把示例温度当实况。
+- `tablet/v2.html` 是底图；`build-home.py` 组装控制页；`model.js/.css` 负责 3D；`panel-tools.js/.css` 管场景、天气日历、全屏屏保和视频；`island.js/.css` 管海岛风快捷入口。不要只改生成文件 `tablet/home.html`。保留 15 路直控、四房温度、顶部场景布局及右侧快捷入口；图标避免遮挡按钮，检查横屏可视高度而不是只看 iframe 高度。
+- `plan(i)` 的顺序是回家、离家、睡眠、观影；15 个值与 fixtures 同序，1 开、-1 关、0 保持。Chrome 对应源中的 `pad.plan0`…`pad.plan3` 覆盖源码默认值。用户改配置用面板或 MCP，不用重编译。调整灯序需同步迁移保存值。不要清浏览器数据、切换源或覆盖 `pad.city`。天气检查城市与预报缓存，不能把示例温度当实况。
 - 发布前在平板 `~/panel-backups/` 建独立目录备份 `~/ha/www/home-panel/index.html`，记录哈希并与本地比较，差异不明先停。原工程脚本可能写死设备序列号和路径，先核对。项目上级目录执行 `python home-panel/build-home.py --3d --tools`、`python -X utf8 home-panel/test-island.py`、`python -X utf8 home-panel/test-home.py --3d`、`python -X utf8 home-panel/test-tools.py`。仅本地模拟允许自动切灯。
 - 通过后用原工程 `deploy-home.ps1` 分阶段上传、核验哈希、原子替换，检查 HA 返回哈希。先确认没有未保存编辑或正在看视频，再禁用缓存重载，恢复缓存后再刷新一次。核验两个场景入口、按钮重叠、2D/3D、全屏、屏保、天气；不要点确认执行。失败则恢复备份并重新校验。仅移除自己创建的 ADB 转发。
 

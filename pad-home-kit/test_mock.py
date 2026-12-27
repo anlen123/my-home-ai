@@ -11,10 +11,10 @@ async def main():
         browser = await pw.chromium.launch(channel='chrome')
         page = await browser.new_page()
         await page.add_script_tag(content='''
-        const fixtures=Array.from({length:16},(_,i)=>['灯'+i]), presets=['回家','离家','睡眠','观影'];
+        const fixtures=Array.from({length:15},(_,i)=>['灯'+i]), presets=['回家','离家','睡眠','观影'];
         const config={live:true,lights:fixtures.map((_,i)=>'switch.l'+i)}, demo=false, dlg={open:false}, busy=false;
         const states={}, saved={}, host=()=>({connected:true}), read=id=>({state:states[id]||'off'});
-        const store=(key,v)=>saved[key]=v, load=k=>saved[k], plan=i=>saved['plan'+i]||[1,...Array(15).fill(0)];
+        const store=(key,v)=>saved[key]=v, load=k=>saved[k], plan=i=>saved['plan'+i]||[1,...Array(14).fill(0)];
         async function send(id,svc){states[id]=svc.slice(5)}
         async function runPlan(i){plan(i).forEach((v,k)=>{if(v)states[config.lights[k]]=v===1?'on':'off'})}
         ''')

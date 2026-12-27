@@ -27,7 +27,7 @@ async def check():
         assert scene['plan'] == data['scenes']['睡眠']
         print('睡眠', scene['plan']['off'], len(scene['plan']['keep']))
         edit = await call('pad_preview_edit', scene='回家', changes={name:'off'}, replace=True)
-        assert edit['plan']['off'] == [name] and len(edit['plan']['keep']) == 15
+        assert edit['plan']['off'] == [name] and len(edit['plan']['keep']) == len(data['lights'])-1
         print('Read-only checks passed')
 
 

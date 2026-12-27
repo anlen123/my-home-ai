@@ -1,13 +1,13 @@
 <evaluation>
   <!-- 在默认四场景配置上，用 pad_status 与场景预览交叉核对，不调用 apply。 -->
-  <qa_pair><question>回家打开而睡眠保持的灯有几路？</question><answer>3</answer></qa_pair>
+  <qa_pair><question>回家打开而睡眠保持的灯有几路？</question><answer>2</answer></qa_pair>
   <qa_pair><question>睡眠与离家共同关闭哪一路？</question><answer>主卧灯</answer></qa_pair>
   <qa_pair><question>回家打开而观影关闭的是哪一路？</question><answer>客厅大灯</answer></qa_pair>
-  <qa_pair><question>观影与睡眠共同保持几路？</question><answer>10</answer></qa_pair>
+  <qa_pair><question>观影与睡眠共同保持几路？</question><answer>9</answer></qa_pair>
   <qa_pair><question>离家关闭且观影打开哪一路？</question><answer>电视墙</answer></qa_pair>
   <qa_pair><question>回家与观影共同保持几路？</question><answer>9</answer></qa_pair>
   <qa_pair><question>哪几个场景会打开过道灯？</question><answer>回家</answer></qa_pair>
   <qa_pair><question>预览局部修改观影让客厅大灯保持，比原配置少关闭几路？</question><answer>1</answer></qa_pair>
-  <qa_pair><question>预览完整替换离家为只关书房灯，比原配置多保持几路？</question><answer>15</answer></qa_pair>
-  <qa_pair><question>预览局部修改睡眠增加关闭过道灯，仍保持几路？</question><answer>14</answer></qa_pair>
+  <qa_pair><question>预览完整替换离家为只关书房灯，比原配置多保持几路？</question><answer>14</answer></qa_pair>
+  <qa_pair><question>预览局部修改睡眠增加关闭过道灯，仍保持几路？</question><answer>13</answer></qa_pair>
 </evaluation>

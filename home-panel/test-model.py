@@ -37,7 +37,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
     assert page.locator('.wind:visible').all_text_contents()==['24°','25°','26°','27°']
     assert page.evaluate('new Set(Array.from(document.querySelectorAll(".wind"),w=>getComputedStyle(w).backgroundColor)).size')>=3
     start=page.evaluate(check)
-    assert len(start)==21
+    assert len(start)==len(page.locator('.circuit').all())+5
     touch=page.context.new_cdp_session(page)
     box=page.locator('#world').bounding_box()
     for event,d in [('touchStart',60),('touchMove',120),('touchEnd',0)]:
@@ -74,9 +74,9 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
         print(w,h,'OK')
     page.evaluate('thermal.forEach(b=>delete b.dataset.hvacLabel)')
     frame()
-    assert len(page.evaluate(check))==17
+    assert len(page.evaluate(check))==16
     page.click('#view3d')
-    assert page.locator('#map .circuit:visible').count()==16
+    assert page.locator('#map .circuit:visible').count()==15
     assert page.locator('#map svg').first.is_visible()
     assert not errors,errors
     browser.close()

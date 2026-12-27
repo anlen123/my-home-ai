@@ -27,8 +27,25 @@ async function stayAwake(){
  try{lock=await navigator.wakeLock.request('screen')}catch{lock=null}
 }
 function dateLine(d){const l=Solar.fromDate(d).getLunar();return l.getMonthInChinese()+'月'+l.getDayInChinese()+(l.getJieQi()?' · '+l.getJieQi():'')}
-function sleepClock(){
- const d=new Date(),s=$('sleep'),m=d.getMinutes();
+function sleepClock(d=new Date()){
+ const s=$('sleep'),m=d.getMinutes(),minutes=d.getHours()*60+m;
+ const day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const daily=forecast?.daily,index=daily?.time?.indexOf(day)??-1;
+ function solarMinute(key,fallback){
+  const hm=daily?.[key]?.[index]?.match(/T(\d\d):(\d\d)/);
+  return hm?Number(hm[1])*60+Number(hm[2]):fallback
+ }
+ const rise=solarMinute('sunrise',420),set=solarMinute('sunset',1140);
+ const phase=minutes<rise-32||minutes>=set+32?'night':minutes<rise+42?'dawn':minutes>=set-42?'dusk':'day';
+ const code=Math.abs(d.getTime()-forecast?.at)<5400000?forecast?.current?.weather_code:daily?.weather_code?.[index];
+ const weather=code==null?'unknown':code===0?'clear':code<=2?'cloudy':code===3?'overcast':code<=48?'fog':code>=95?'storm':code>=71&&code<=77||code===85||code===86?'snow':'rain';
+ const stamp=[day,minutes,phase,weather,innerWidth,innerHeight,$('weather').textContent].join('|');
+ if(s.dataset.stamp===stamp)return;
+ s.dataset.stamp=stamp;s.dataset.phase=phase;s.dataset.sky=weather;
+ const progress=Math.min(1,Math.max(0,(minutes-rise)/(set-rise)));
+ s.style.setProperty('--sun-x',Math.round(180*(progress-.5))+'px');
+ s.style.setProperty('--sun-y',Math.round(118-140*Math.sin(progress*Math.PI))+'px');
+ s.dataset.side=Math.floor(minutes/10)%2?'right':'left';
  s.querySelector('time').textContent=d.toTimeString().slice(0,5);
  s.querySelector('div').textContent=d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})+(typeof Solar!=='undefined'?'  ·  农历'+dateLine(d):'');
  s.querySelector('small').textContent=(city?$('weather').textContent+'   ·   ':'')+'轻触唤醒';
@@ -39,7 +56,7 @@ function enterSleep(){if(dlg.open)dlg.close();sleepClock();$('sleep').hidden=fal
 $('sleep').onclick=e=>{e.stopPropagation();lastUse=Date.now();$('sleep').hidden=true};
 for(const type of ['pointerdown','pointerup','keydown','wheel'])document.addEventListener(type,()=>lastUse=Date.now(),{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{lastUse=Date.now();stayAwake();if(!document.hidden)updateWeather()});
-$('standby').onclick=()=>{showPanel('屏保与常亮');el('p','闲置后显示低亮度时钟，轻触一次唤醒。只调暗本页面，不改系统亮度。');const choices=el('div','',content,'options');for(const minutes of [1,3,5,10,30,0])action(minutes?minutes+' 分钟':'跟随系统',()=>{delay=minutes;store('delay',delay);stayAwake();$('standby').click()},choices,delay===minutes?'on':'');el('p',lock&&!lock.released?'页面常亮已生效 · 长时间使用建议连接电源':'常亮未生效，系统可能先锁屏。');action('立即进入屏保',enterSleep,content,'primary')};
+$('standby').onclick=()=>{showPanel('屏保与常亮');el('p','按日出、日落和天气切换风景，时钟每分钟移位，每 10 分钟换边。轻触唤醒，不改系统亮度。');const choices=el('div','',content,'options');for(const minutes of [1,3,5,10,30,0])action(minutes?minutes+' 分钟':'跟随系统',()=>{delay=minutes;store('delay',delay);stayAwake();$('standby').click()},choices,delay===minutes?'on':'');el('p',lock&&!lock.released?'页面常亮已生效 · 长时间使用建议连接电源':'常亮未生效，系统可能先锁屏。');action('立即进入屏保',enterSleep,content,'primary')};
 setInterval(()=>{if(document.hidden)return;if(!$('sleep').hidden)sleepClock();else if(delay>0&&!dlg.open&&Date.now()-lastUse>=delay*60000)enterSleep()},2000);
 stayAwake();
 // Calendar calculations are local, including solar terms.
@@ -69,9 +86,9 @@ async function citySearch(query,hostEl){
 }
 async function updateWeather(){
  $('weather').textContent=weatherLabel();
- if(!city||pendingWeather||Date.now()-lastTry<300000||Date.now()-forecast?.at<1800000)return;
+ if(!city||pendingWeather||Date.now()-lastTry<300000||(forecast?.daily?.sunrise?.length&&Date.now()-forecast.at<1800000))return;
  const place=city;pendingWeather=true;lastTry=Date.now();
- try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&timezone=Asia%2FShanghai&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();const data=await r.json();if(place!==city||!Number.isFinite(data.current?.temperature_2m)||!data.daily?.time?.length)return;forecast={current:data.current,daily:data.daily,at:Date.now()};store('forecast',forecast)}catch{}finally{pendingWeather=false;$('weather').textContent=weatherLabel();if(place!==city)updateWeather();else if(dlg.open&&$('heading').textContent==='天气预报'&&!content.querySelector('input'))weatherPane()}
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&timezone=Asia%2FShanghai&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=5`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();const data=await r.json();if(place!==city||!Number.isFinite(data.current?.temperature_2m)||!data.daily?.time?.length)return;forecast={current:data.current,daily:data.daily,at:Date.now()};store('forecast',forecast)}catch{}finally{pendingWeather=false;$('weather').textContent=weatherLabel();if(place!==city)updateWeather();else if(dlg.open&&$('heading').textContent==='天气预报'&&!content.querySelector('input'))weatherPane()}
 }
 function weatherPane(change=false){showPanel('天气预报');if(city&&!change){el('strong',weatherLabel());
  if(forecast){el('p',`湿度 ${forecast.current.relative_humidity_2m}% · 数据时间 ${forecast.current.time.replace('T',' ')}`);const d=forecast.daily;d.time.forEach((date,i)=>{const row=el('div','',content,'line');el('span',date.slice(5),row);el('span',sky(d.weather_code[i]),row);el('strong',Math.round(d.temperature_2m_min[i])+'° / '+Math.round(d.temperature_2m_max[i])+'°',row)})}
@@ -80,9 +97,36 @@ function weatherPane(change=false){showPanel('天气预报');if(city&&!change){e
  const source=el('a','天气数据 · Open-Meteo');source.href='https://open-meteo.com/';source.target='_blank';source.rel='noreferrer';source.style.cssText='font-size:12px;padding:0;border:0;min-height:30px;margin-top:10px'
 }
 $('weather').onclick=()=>weatherPane();updateWeather();setInterval(()=>{if(!document.hidden)updateWeather()},300000);
-// Only the sixteen approved lights are eligible. 1=on, -1=off, 0=leave unchanged.
+// Remove the former entry main light from saved scenes without shifting the last three actions.
+function migrateLights(){
+ for(let i=0;i<4;i++){
+  const v=load('plan'+i,null);
+  if(Array.isArray(v)&&v.length===16){store('beforeEntry.plan'+i,v);v.splice(12,1);store('plan'+i,v)}
+ }
+ for(const key of ['jobs','extras']){
+  const data=load(key,null);if(!data)continue;
+  let changed=false;
+  for(const [id,item] of Object.entries(data)){
+   if(item.source==='玄关主灯'){delete data[id];changed=true;continue}
+   if(!item.lights||!Object.hasOwn(item.lights,'玄关主灯'))continue;
+   delete item.lights['玄关主灯'];changed=true;
+   if(!Object.keys(item.lights).length&&!Object.keys(item.climates||{}).length&&!item.reminder)delete data[id];
+  }
+  if(changed){store('beforeEntry.'+key,load(key,null));store(key,Array.isArray(data)?data.filter(Boolean):data)}
+ }
+}
+migrateLights();
 const presets=['回家','离家','睡眠','观影'];
-function plan(i){const original=lights.map((_,k)=>i===0?([8,12,15].includes(k)?1:0):i===1?-1:i===2?(k===1?-1:0):k===5?1:[6,7,8,10].includes(k)?-1:0);const saved=load('plan'+i,original);return Array.isArray(saved)&&saved.length===16&&saved.every(x=>[-1,0,1].includes(x))?saved:original}
+function plan(i){
+ const original=fixtures.map(([name])=>{
+  if(i===0)return ['客厅大灯','过道灯'].includes(name)?1:0;
+  if(i===1)return -1;
+  if(i===2)return name==='主卧灯'?-1:0;
+  return name==='电视墙'?1:['沙发射灯','阳台射灯','客厅大灯','餐桌灯'].includes(name)?-1:0
+ });
+ const saved=load('plan'+i,original);
+ return Array.isArray(saved)&&saved.length===fixtures.length&&saved.every(x=>[-1,0,1].includes(x))?saved:original
+}
 function scenes(){
  showPanel('场景');el('p','点场景名称立即执行。要查看或修改灯光，请点右侧编辑。');
  presets.forEach((name,i)=>{

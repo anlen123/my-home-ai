@@ -67,7 +67,7 @@ def describe(data, values):
 
 @mcp.tool(annotations=READ)
 async def pad_status() -> dict[str, object]:
-    """读取平板 16 路灯状态和四个当前场景。unavailable 不等于 off。"""
+    """读取平板 15 路灯状态和四个当前场景。unavailable 不等于 off。"""
     data = await connect({'op': 'read'})
     return {'lights': dict(zip(data['names'], data['states'])),
             'scenes': {s: describe(data, v) for s, v in zip(SCENES, data['scenes'])}}
@@ -95,7 +95,7 @@ async def pad_preview_light(name: str, state: Literal['on', 'off']) -> dict[str,
     i = data['names'].index(name)
     if data['states'][i] not in ('on', 'off'):
         raise ValueError('该灯离线或状态未知')
-    values = [0] * 16
+    values = [0] * len(data['names'])
     values[i] = VALUES[state]
     return preview(data, 'light', i, values)
 
@@ -115,7 +115,7 @@ async def pad_preview_edit(scene: Scene, changes: dict[str, Literal['on', 'off',
     if not changes or set(changes).difference(data['names']):
         raise ValueError('请提供至少一路，名称须来自 pad_status')
     i = SCENES.index(scene)
-    values = [0] * 16 if replace else data['scenes'][i].copy()
+    values = [0] * len(data['names']) if replace else data['scenes'][i].copy()
     for name, state in changes.items():
         values[data['names'].index(name)] = VALUES[state]
     return preview(data, 'edit', i, values)
